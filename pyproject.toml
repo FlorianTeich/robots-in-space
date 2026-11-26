@@ -1,0 +1,23 @@
+[project]
+name = "robots-in-space"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Florian Teich", email = "florianteich@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "click>=8.5.1",
+    "pytest>=9.2.0",
+    "rich>=15.0.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.112",
+]
+
+[project.scripts]
+robots-in-space = "robots_in_space:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
