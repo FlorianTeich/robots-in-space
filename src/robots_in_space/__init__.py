@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from robots-in-space!")
+"""Robots in Space puzzle solver."""

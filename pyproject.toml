@@ -16,8 +16,39 @@ dependencies = [
 ]
 
 [project.scripts]
-robots-in-space = "robots_in_space:main"
+robots-in-space = "robots_in_space.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.12.6,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.ruff.lint]
+select = ["ALL"]
+preview = true
+ignore = [
+    "missing-copyright-notice",
+    "incorrect-blank-line-before-class",
+    "multi-line-summary-first-line",
+    "multi-line-summary-second-line",
+    "raw-string-in-exception",
+    "f-string-in-exception",
+    "raise-vanilla-args",
+    "docstring-missing-returns",
+    "docstring-missing-exception",
+    "docstring-extraneous-exception",
+    "missing-trailing-comma",
+    "complex-structure",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["undocumented-public-function", "implicit-namespace-package", "assert"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.17",
+    "mutmut>=3.8.1",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.mutmut]
+source_paths = ["src/robots_in_space"]
