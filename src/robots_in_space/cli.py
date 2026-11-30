@@ -6,7 +6,7 @@ import click
 from rich.console import Console
 
 from robots_in_space.ai import PuzzleSolver
-from robots_in_space.frontend import show_game, show_steps
+from robots_in_space.frontend import save_solution_gif, show_game, show_steps
 from robots_in_space.repositories import PuzzleFormatError, TextPuzzleRepository
 from robots_in_space.rules import IllegalMoveError
 
@@ -74,3 +74,34 @@ def visualize(puzzle_file: Path, *, steps: bool) -> None:
             show_steps(console, game, sequence)
     except IllegalMoveError as error:
         raise click.ClickException(str(error)) from error
+
+
+@main.command("export-gif")
+@click.argument(
+    "puzzle_file", type=click.Path(exists=True, dir_okay=False, path_type=Path)
+)
+@click.option(
+    "--output",
+    "output_file",
+    type=click.Path(dir_okay=False, path_type=Path),
+    help="GIF destination (defaults to PUZZLE_FILE with a .gif extension).",
+)
+def export_gif(puzzle_file: Path, *, output_file: Path | None) -> None:
+    """Export PUZZLE_FILE and its saved Moves line as an animated GIF."""
+    repository = TextPuzzleRepository()
+    try:
+        game = repository.load(puzzle_file)
+        sequence = repository.load_solution(puzzle_file)
+    except (OSError, PuzzleFormatError) as error:
+        raise click.ClickException(str(error)) from error
+    if not sequence.moves:
+        raise click.ClickException(
+            "Puzzle has no saved moves; add a Moves: line or run solve first."
+        )
+
+    destination = output_file or puzzle_file.with_suffix(".gif")
+    try:
+        save_solution_gif(game, sequence, destination)
+    except (IllegalMoveError, OSError) as error:
+        raise click.ClickException(str(error)) from error
+    click.echo(f"Saved animation to {destination}")

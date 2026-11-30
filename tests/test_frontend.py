@@ -98,3 +98,31 @@ def test_visualize_command_reports_invalid_puzzle_files(tmp_path: Path) -> None:
 
     assert result.exit_code == 1
     assert "five rows" in result.output
+
+
+def test_export_gif_command_writes_animated_solution(tmp_path: Path) -> None:
+    puzzle_file = tmp_path / "puzzle.solution.txt"
+    puzzle_file.write_text(
+        "·····\n·····\nX··A·\n·····\n·····\nMoves: X-R\n",
+        encoding="utf-8",
+    )
+    output_file = tmp_path / "solution.gif"
+
+    result = CliRunner().invoke(
+        main,
+        ["export-gif", str(puzzle_file), "--output", str(output_file)],
+    )
+
+    assert result.exit_code == 0, result.output
+    assert output_file.read_bytes().startswith(b"GIF89a")
+    assert "Saved animation" in result.output
+
+
+def test_export_gif_command_requires_a_saved_solution(tmp_path: Path) -> None:
+    puzzle_file = tmp_path / "puzzle.txt"
+    puzzle_file.write_text("X····\n·····\n·····\n·····\n·····\n", encoding="utf-8")
+
+    result = CliRunner().invoke(main, ["export-gif", str(puzzle_file)])
+
+    assert result.exit_code == 1
+    assert "no saved moves" in result.output

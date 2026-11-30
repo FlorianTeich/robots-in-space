@@ -1,5 +1,7 @@
 # Robots in Space
 
+![Animated solution to level 01](docs/level-01-solution.gif)
+
 Solve a puzzle text file with the breadth-first search solver:
 
 ```console
@@ -22,4 +24,17 @@ To replay a saved solution and display the starting board plus every move:
 
 ```console
 robots-in-space visualize data/level-01.solution.txt --steps
+```
+
+Export the saved solution as an animated GIF:
+
+```console
+robots-in-space export-gif data/level-01.solution.txt
+```
+
+This writes `data/level-01.solution.gif` by default. Choose another destination
+with `--output`:
+
+```console
+robots-in-space export-gif data/level-01.solution.txt --output solution.gif
 ```
